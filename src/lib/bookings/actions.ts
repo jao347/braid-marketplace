@@ -20,7 +20,8 @@ export async function createBooking(formData: FormData) {
   revalidatePath("/bookings");
 }
 
-async function transition(id: string, to: BookingStatus, allowedRoles: ("client" | "braider")[]) {
+// `to` is always a non-initial status, which lines up with BookingEmailEvent (minus "created").
+async function transition(id: string, to: Exclude<BookingStatus, "pending">, allowedRoles: ("client" | "braider")[]) {
   const profile = await getProfile();
   if (!profile) throw new Error("unauthenticated");
   const [b] = await db.select().from(bookings).where(eq(bookings.id, id));
@@ -41,7 +42,7 @@ async function transition(id: string, to: BookingStatus, allowedRoles: ("client"
   revalidatePath("/requests");
 }
 
-export const approveBooking = (id: string) => transition(id, "approved", ["braider"]);
-export const declineBooking = (id: string) => transition(id, "declined", ["braider"]);
-export const completeBooking = (id: string) => transition(id, "completed", ["braider"]);
-export const cancelBooking = (id: string) => transition(id, "cancelled", ["client", "braider"]);
+export async function approveBooking(id: string) { return transition(id, "approved", ["braider"]); }
+export async function declineBooking(id: string) { return transition(id, "declined", ["braider"]); }
+export async function completeBooking(id: string) { return transition(id, "completed", ["braider"]); }
+export async function cancelBooking(id: string) { return transition(id, "cancelled", ["client", "braider"]); }
