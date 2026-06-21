@@ -1,13 +1,14 @@
 import { createBooking } from "@/lib/bookings/actions";
+import { Input, Button } from "@/components/ui";
 
 export function BookingForm({ braiderId, serviceId }: { braiderId: string; serviceId: string }) {
   return (
-    <form action={createBooking} className="mt-2 flex flex-wrap items-center gap-2">
+    <form action={createBooking} className="flex flex-col gap-2 sm:flex-row sm:items-center">
       <input type="hidden" name="braiderId" value={braiderId} />
       <input type="hidden" name="serviceId" value={serviceId} />
-      <input name="requestedAt" type="datetime-local" required className="border p-1" />
-      <input name="clientNote" placeholder="Note (optional)" className="border p-1" />
-      <button className="bg-black px-3 py-1 text-white">Request booking</button>
+      <Input name="requestedAt" type="datetime-local" required className="sm:w-auto" aria-label="Requested date and time" />
+      <Input name="clientNote" placeholder="Note (optional)" className="sm:flex-1" aria-label="Note to braider" />
+      <Button type="submit" className="sm:w-auto">Request booking</Button>
     </form>
   );
 }
