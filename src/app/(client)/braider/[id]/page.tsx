@@ -51,7 +51,7 @@ export default async function BraiderDetail({ params }: { params: Promise<{ id: 
                       {s.description && <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{s.description}</p>}
                     </div>
                     <div className="text-right">
-                      <p className="font-display text-lg font-semibold text-primary tabular-nums">${Number(s.price).toFixed(2)}</p>
+                      <p className="font-mono text-lg font-medium text-primary tabular-nums">${Number(s.price).toFixed(2)}</p>
                       <p className="flex items-center justify-end gap-1 text-sm text-muted">
                         <Clock className="size-3.5" aria-hidden /> {s.durationMinutes} min
                       </p>

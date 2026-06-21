@@ -17,8 +17,8 @@ export async function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/80 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-2">
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight text-primary">
-          Braids
+        <Link href="/" className="flex items-center gap-1.5 font-display text-2xl tracking-tight text-ink">
+          Zuri <span className="inline-block size-2 rounded-full bg-[color:var(--color-accent-bright)]" aria-hidden />
         </Link>
         <nav className="flex items-center gap-1">
           {!profile && (

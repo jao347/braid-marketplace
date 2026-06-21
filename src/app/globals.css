@@ -1,33 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm editorial palette for a premium braiding marketplace */
-  --color-canvas: #faf6f3;
-  --color-surface: #ffffff;
-  --color-ink: #1f1a17;
-  --color-muted: #7c726b;
-  --color-line: #eae3dd;
+  /* Zuri Marketplace palette — warm editorial African-beauty aesthetic */
+  --color-canvas: #f6efe4;
+  --color-surface: #fffdf9;
+  --color-espresso: #2a1d12;
+  --color-espresso-deep: #241810;
+  --color-ink: #241810;
+  --color-muted: #8a7c6a;
+  --color-line: #e7dac6;
 
-  --color-primary: #6d2950;
-  --color-primary-hover: #571f3f;
-  --color-primary-soft: #f6e9f0;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #b85539;       /* terracotta */
+  --color-primary-hover: #9a3f28;
+  --color-primary-soft: #f3e6d6;
+  --color-primary-foreground: #fffdf9;
 
-  --color-accent: #b45309;
-  --color-accent-soft: #fbecd9;
+  --color-accent: #9a7a2e;        /* gold (text-safe) */
+  --color-accent-bright: #cf9a3f;
+  --color-accent-soft: #f6ead2;
 
-  --color-success: #15803d;
-  --color-success-soft: #e6f4ea;
-  --color-danger: #b91c1c;
-  --color-danger-soft: #fbe9e9;
-  --color-info-soft: #e8eef6;
+  --color-success: #5f7a2e;       /* olive */
+  --color-success-soft: #e8efd6;
+  --color-danger: #9a3f28;
+  --color-danger-soft: #f3e1dc;
+  --color-info-soft: #e2e6ef;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 
-  --radius: 0.75rem;
-  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 8px 24px -12px rgb(31 26 23 / 0.12);
+  --radius: 0.875rem;
+  --shadow-soft: 0 1px 2px rgb(42 29 18 / 0.05), 0 10px 30px -16px rgb(42 29 18 / 0.18);
 }
 
 @layer base {
@@ -38,6 +41,7 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
+    font-weight: 400;
     letter-spacing: -0.01em;
   }
   /* Visible, on-brand focus ring for keyboard users (a11y) */
@@ -45,4 +49,9 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+}
+
+/* Woven kente-stripe accent (decorative) */
+.zuri-weave {
+  background-image: repeating-linear-gradient(135deg, #efe3d0 0 14px, #e6d8c0 14px 28px);
 }

@@ -29,7 +29,7 @@ export default async function ServicesPage() {
                 <div>
                   <p className="font-medium">{s.title}</p>
                   <p className="flex items-center gap-2 text-sm text-muted">
-                    <span className="font-medium text-primary tabular-nums">${Number(s.price).toFixed(2)}</span>
+                    <span className="font-mono font-medium text-primary tabular-nums">${Number(s.price).toFixed(2)}</span>
                     <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {s.durationMinutes}m</span>
                     {!s.isActive && <span className="rounded bg-canvas px-1.5 py-0.5 text-xs">inactive</span>}
                   </p>
