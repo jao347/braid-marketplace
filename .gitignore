@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local machine: antivirus root CA for Node TLS (do not commit)
 avast-root-ca.pem
+
+# design reference artifact (local only)
+Zuri Marketplace.html
