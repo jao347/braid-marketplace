@@ -90,6 +90,30 @@ export function Badge({ status }: { status: string }) {
   );
 }
 
+export function initials(name: string) {
+  return name.split(" ").map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
+}
+
+export function Avatar({ name, size = 44, className }: { name: string; size?: number; className?: string }) {
+  return (
+    <span
+      className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary font-display text-primary-foreground", className)}
+      style={{ width: size, height: size, fontSize: size * 0.36 }}
+    >
+      {initials(name)}
+    </span>
+  );
+}
+
+// Decorative woven-stripe placeholder used where Zuri shows portfolio imagery.
+export function Weave({ className, label }: { className?: string; label?: string }) {
+  return (
+    <div className={cn("zuri-weave flex items-center justify-center", className)}>
+      {label && <span className="font-mono text-xs text-[color:var(--color-muted)]">{label}</span>}
+    </div>
+  );
+}
+
 export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <header className="space-y-1">

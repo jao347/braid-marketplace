@@ -55,3 +55,11 @@
 .zuri-weave {
   background-image: repeating-linear-gradient(135deg, #efe3d0 0 14px, #e6d8c0 14px 28px);
 }
+
+@keyframes zfade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[zfade_\.4s_ease_both\] { animation: none !important; }
+}
